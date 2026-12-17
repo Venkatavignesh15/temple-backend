@@ -9,10 +9,10 @@ connectDB();
 app.use(cors());
 app.use(express.json());
 app.use("/uploads", express.static("uploads"));
-app.use("/api/auth", require("./routes/authroutes"));
-app.use("/api/temples", require("./routes/templeroutes"));
-app.use("/api/darshans", require("./routes/darshanroutes"));
-app.use("/api/bookings", require("./routes/bookingroutes"));
+app.use("/api/auth", require("./routes/authRoutes"));
+app.use("/api/temples", require("./routes/templeRoutes"));
+app.use("/api/darshans", require("./routes/darshanRoutes"));
+app.use("/api/bookings", require("./routes/bookingRoutes"));
 app.get("/", (req, res) => res.send("Temple API running"));
 
 const PORT = process.env.PORT || 5000;
