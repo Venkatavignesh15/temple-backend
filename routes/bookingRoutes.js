@@ -3,7 +3,7 @@ const {
   createBooking,
   getMyBookings,
   cancelBooking,
-} = require("../controllers/bookingcontroller");
+} = require("../controllers/bookingController");
 const { protect } = require("../middleware/authMiddleware");
 
 const router = express.Router();
