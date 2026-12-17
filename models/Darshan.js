@@ -30,9 +30,8 @@ darshanSchema.virtual("seatsLeft").get(function () {
 });
 
 // price is always set from the type, so the admin can't enter a wrong one
-darshanSchema.pre("validate", function (next) {
+darshanSchema.pre("validate", function () {
   this.price = PRICES[this.type];
-  next();
 });
 
 module.exports = mongoose.model("Darshan", darshanSchema);
