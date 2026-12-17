@@ -1,22 +1,19 @@
 require("dotenv").config();
 const express = require("express");
+const mongoose = require("mongoose");
 const cors = require("cors");
-const connectDB = require("./config/db");
 
 const app = express();
-connectDB();
-
-app.use(cors());
+app.use(cors());              // required, or the frontend is blocked
 app.use(express.json());
-app.use("/uploads", express.static("uploads"));
+
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/temples", require("./routes/templeRoutes"));
 app.use("/api/darshans", require("./routes/darshanRoutes"));
 app.use("/api/bookings", require("./routes/bookingRoutes"));
-app.get("/", (req, res) => res.send("Temple API running"));
 
-const PORT = process.env.PORT || 5000;
-app.use((err, req, res, next) => {
-  res.status(400).json({ message: err.message });
-});
-app.listen(PORT, () => console.log(`Server on port ${PORT}`));
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => console.log("MongoDB connected"))
+  .catch((err) => console.log(err));
+
+app.listen(process.env.PORT || 5000, () => console.log("Server running"));
