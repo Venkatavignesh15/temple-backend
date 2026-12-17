@@ -4,10 +4,13 @@ const Temple = require("../models/Temple");
 // POST /api/darshans (admin)
 exports.createDarshan = async (req, res) => {
   try {
-    const { temple, date, timeSlot, capacity } = req.body;
+    const { temple, type, date, timeSlot, capacity } = req.body;
 
-    if (!temple || !date || !timeSlot || !capacity) {
+    if (!temple || !type || !date || !timeSlot || !capacity) {
       return res.status(400).json({ message: "All fields are required" });
+    }
+    if (!["sarva", "vip", "senior_citizen"].includes(type)) {
+      return res.status(400).json({ message: "Invalid darshan type" });
     }
     if (capacity < 1) {
       return res.status(400).json({ message: "Capacity must be at least 1" });
@@ -18,7 +21,7 @@ exports.createDarshan = async (req, res) => {
       return res.status(404).json({ message: "Temple not found" });
     }
 
-    const darshan = await Darshan.create({ temple, date, timeSlot, capacity });
+    const darshan = await Darshan.create({ temple, type,date, timeSlot, capacity });
     res.status(201).json(darshan);
   } catch (err) {
     res.status(500).json({ message: err.message });
