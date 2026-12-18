@@ -21,7 +21,7 @@ exports.createDarshan = async (req, res) => {
       return res.status(404).json({ message: "Temple not found" });
     }
 
-    const darshan = await Darshan.create({ temple, type,date, timeSlot, capacity });
+    const darshan = await Darshan.create({ temple, type: type || "sarva",date, timeSlot, capacity });
     res.status(201).json(darshan);
   } catch (err) {
     res.status(500).json({ message: err.message });

@@ -12,7 +12,7 @@ const darshanSchema = new mongoose.Schema(
     temple: { type: mongoose.Schema.Types.ObjectId, ref: "Temple", required: true },
     type: {
       type: String,
-      enum: Object.keys(PRICES),
+      enum: ["sarva", "vip", "senior_citizen"],
       default: "sarva",
     },
     price: { type: Number, default: 0 },
